@@ -123,12 +123,10 @@ namespace Plainion.GraphViz.Presentation
             myCaptionsJournal = null;
         }
 
-        public override IReadOnlyCollection<Node> GetNodes(string clusterId)
-        {
-            var graph = myGraph ?? myPresentation.Graph;
+        public IGraph UnfoldedGraph => myGraph ?? myPresentation.Graph;
 
-            return graph.Clusters.Single(c => c.Id == clusterId).Nodes;
-        }
+        public override IReadOnlyCollection<Node> GetNodes(string clusterId) =>
+            UnfoldedGraph.Clusters.Single(c => c.Id == clusterId).Nodes;
 
         protected override void AddInternal(string clusterId)
         {
