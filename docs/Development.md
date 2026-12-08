@@ -10,17 +10,20 @@ Plainion.GraphViz is developed based on .NET 10.0 in C#, so you need to install 
 
 All other dependencies are handled via NuGet.
 
-## Publishing the viewer
+## Building the Windows release ZIP
 
-From the repository root, publish the viewer with:
+From the repository root on Windows, run the build script with the release version:
 
 ```powershell
-dotnet publish .\src\Plainion.GraphViz.Viewer\Plainion.GraphViz.Viewer.csproj -c Release -o .\publish
+dotnet fsi .\build\build.fsx -- 8.8
 ```
 
-Run `.\publish\Plainion.GraphViz.Viewer.exe`. The publish output includes the bundled Graphviz tools,
-native libraries, and configuration files. Keep the complete publish output together: the viewer expects
-`dot.exe` and the other Graphviz files alongside its assemblies.
+Upload `.\bin\Plainion.GraphViz-8.8.zip` to the matching GitHub release. To run the viewer, extract the
+complete ZIP and start `Plainion.GraphViz.Viewer.exe` with the .NET 10 Desktop Runtime installed.
+
+The ZIP includes the viewer, built-in modules, code inspection actor host, and bundled Graphviz
+tools. Do not use the output of `dotnet publish` on the viewer project as the release ZIP: the viewer
+loads the modules from its installation directory at runtime, rather than referencing them at build time.
 
 # Extensibility
 

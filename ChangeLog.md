@@ -1,4 +1,22 @@
 
+## 8.8 - 2026-12-08
+
+- Added save options for DOT and DGML files to include original nodes and edges from collapsed clusters while respecting active filters.
+- Fixed the Windows release ZIP to include all built-in modules and the code inspection actor host.
+
+## 8.7 - 2026-11-17
+
+- Isolated code inspection clients in dedicated actor hosts with dynamic ports and improved startup, shutdown, and cancellation handling.
+- Fixed packaging analysis path resolution while preserving exclusion behavior.
+- Added regression coverage for actor lifecycle and package exclusions.
+
+## 8.6 - 2026-11-17
+
+- Upgraded the application and projects to .NET 10 and updated dependencies.
+- Added node selection tools, including a preview option to show selected nodes only.
+- Added a graph algorithm to remove nodes without cross-cluster edges.
+- Improved cluster editor performance and fixed graph cloning, publishing, and dependency issues.
+
 ## 8.5 - 2025-07-12
 
 - Fix: race-condition between "sync to file" and "hot reload"
